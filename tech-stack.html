@@ -2,54 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: page title -->
-<title>Tech stack | Your Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stack | Kiet Tran</title>
+<meta name="description" content="Kiet Tran's tech stack: system design, languages, developer tools and frameworks.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="index.html">KT.</a>
-  <nav>
-    <a href="index.html">About me</a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html">About</a>
     <a href="experience.html">Experience</a>
     <a href="projects.html">Projects</a>
-    <a href="tech-stack.html" class="on">Tech stack</a>
+    <a href="tech-stack.html" aria-current="page">Stack</a>
   </nav>
-</header>
-<div class="blob b1"></div><div class="blob b2"></div>
-<main class="panel" id="stack">
-  <h2>Tech stack</h2>
-
-  <h3>System design skills</h3>
-  <ul class="chips">
-    <li>Software Development</li><li>Systems Design</li><li>Systems Architecture</li><li>Application Design</li><li>Embedded Systems Design</li><li>Embedded Systems Programming</li><li>Embedded Software</li><li>Computer Architecture</li><li>Computer Systems</li><li>Compilers</li><li>Memory Management</li><li>Middleware</li><li>Database Management</li><li>Object-Oriented Programming (OOP)</li><li>Data Structures &amp; Algorithms</li><li>RESTful API</li><li>Graphical User Interface</li><li>Signal Processing</li><li>Signal Analysis</li><li>Data Analysis</li><li>Statistical Modeling</li><li>Bluetooth</li><li>Wireless Communication</li><li>Remote Navigation</li><li>Mechanical Systems</li><li>Testing</li><li>Debugging</li><li>Agile</li><li>Project Management</li><li>Time Management</li>
-  </ul>
-
-  <h3>Languages</h3>
-  <ul class="chips">
-    <li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C/C++</li><li>Go</li><li>Rust</li><li>SQL</li><li>HTML</li><li>MATLAB</li><li>Verilog HDL</li><li>Arduino C</li>
-  </ul>
-
-  <h3>Developer tools</h3>
-  <ul class="chips">
-    <li>Git</li><li>Docker</li><li>Linux</li><li>Ubuntu</li><li>Unix</li><li>WSL</li><li>VS Code</li><li>Eclipse</li><li>GNU Debugger</li><li>Atlassian Jira</li><li>Supabase</li><li>Firebase</li><li>Redis</li><li>PostgresSQL</li><li>SQLite</li>
-  </ul>
-
-  <h3>Frameworks</h3>
-  <ul class="chips">
-    <li>React</li><li>React Native</li><li>Expo</li><li>Node.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Fastify</li><li>FastAPI</li><li>BullMQ</li><li>NumPy</li>
-  </ul>
-</main>
-<footer>
-  <p>Let's connect</p>
-  <div class="socials">
-    <a class="in" href="https://linkedin.com/in/ktttran" aria-label="LinkedIn" target="_blank" rel="noopener"></a>
-    <a class="gh" href="https://github.com/ktt-tran" aria-label="GitHub" target="_blank" rel="noopener"></a>
+  <div class="tools">
+    <button class="tool" type="button" data-shell aria-label="Open terminal"><span class="prompt">&gt;_</span><span class="txt">Terminal</span><kbd>~</kbd></button>
+    <button class="tool" type="button" data-sound aria-pressed="false" aria-label="Spatial sound"><span class="snd-ico"></span><span class="txt">Sound off</span></button>
   </div>
-  <small>© 2026 Kiet Tran. All rights reserved.</small>
+</header>
+
+<main id="main" class="page wrap">
+  <div class="page-head">
+    <h2>Stack</h2>
+    <p>A parts bin of everything I work with. Grab a part and throw it. On a phone, tilt to pour.</p>
+  </div>
+
+  <!-- the parts bin (js/stack.js). Its contents come from js/data.js -->
+  <div class="filters" role="group" aria-label="Show parts from">
+    <button type="button" aria-pressed="true" data-cat="all">Everything</button>
+    <button type="button" aria-pressed="false" data-cat="System design">System design</button>
+    <button type="button" aria-pressed="false" data-cat="Languages">Languages</button>
+    <button type="button" aria-pressed="false" data-cat="Developer tools">Developer tools</button>
+    <button type="button" aria-pressed="false" data-cat="Frameworks">Frameworks</button>
+  </div>
+  <div class="bin" id="bin" aria-hidden="true">
+    <canvas></canvas>
+    <p class="bin-hint">Drag, throw, stack.</p>
+    <div class="bin-ctl"><button type="button" data-tilt hidden>Use tilt</button><button type="button" data-shake>Shake</button></div>
+  </div>
+
+  <!-- shown instead of the bin without JavaScript or with reduced motion -->
+  <div class="bin-fallback">
+      <h3>System design</h3>
+      <ul class="chips"><li>Software Development</li><li>Systems Design</li><li>Systems Architecture</li><li>Application Design</li><li>Embedded Systems Design</li><li>Embedded Systems Programming</li><li>Embedded Software</li><li>Computer Architecture</li><li>Computer Systems</li><li>Compilers</li><li>Memory Management</li><li>Middleware</li><li>Database Management</li><li>Object-Oriented Programming (OOP)</li><li>Data Structures &amp; Algorithms</li><li>RESTful API</li><li>Graphical User Interface</li><li>Signal Processing</li><li>Signal Analysis</li><li>Data Analysis</li><li>Statistical Modeling</li><li>Bluetooth</li><li>Wireless Communication</li><li>Remote Navigation</li><li>Mechanical Systems</li><li>Testing</li><li>Debugging</li><li>Agile</li><li>Project Management</li><li>Time Management</li></ul>
+      <h3>Languages</h3>
+      <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C/C++</li><li>Go</li><li>Rust</li><li>SQL</li><li>HTML</li><li>MATLAB</li><li>Verilog HDL</li><li>Arduino C</li></ul>
+      <h3>Developer tools</h3>
+      <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Ubuntu</li><li>Unix</li><li>WSL</li><li>VS Code</li><li>Eclipse</li><li>GNU Debugger</li><li>Atlassian Jira</li><li>Supabase</li><li>Firebase</li><li>Redis</li><li>PostgreSQL</li><li>SQLite</li></ul>
+      <h3>Frameworks</h3>
+      <ul class="chips"><li>React</li><li>React Native</li><li>Expo</li><li>Node.js</li><li>Next.js</li><li>Tailwind CSS</li><li>Fastify</li><li>FastAPI</li><li>BullMQ</li><li>NumPy</li></ul>
+  </div>
+
+  <!-- EDIT: the plain list. Keep it matching js/data.js -->
+  <section class="plainlist" aria-label="Full list">
+    <div>
+      <h3>System design</h3>
+      <p>Software Development, Systems Design, Systems Architecture, Application Design, Embedded Systems Design, Embedded Systems Programming, Embedded Software, Computer Architecture, Computer Systems, Compilers, Memory Management, Middleware, Database Management, Object-Oriented Programming (OOP), Data Structures &amp; Algorithms, RESTful API, Graphical User Interface, Signal Processing, Signal Analysis, Data Analysis, Statistical Modeling, Bluetooth, Wireless Communication, Remote Navigation, Mechanical Systems, Testing, Debugging, Agile, Project Management, Time Management.</p>
+    </div>
+    <div>
+      <h3>Languages</h3>
+      <p>TypeScript, JavaScript, Python, Java, C/C++, Go, Rust, SQL, HTML, MATLAB, Verilog HDL, Arduino C.</p>
+    </div>
+    <div>
+      <h3>Developer tools</h3>
+      <p>Git, Docker, Linux, Ubuntu, Unix, WSL, VS Code, Eclipse, GNU Debugger, Atlassian Jira, Supabase, Firebase, Redis, PostgreSQL, SQLite.</p>
+    </div>
+    <div>
+      <h3>Frameworks</h3>
+      <p>React, React Native, Expo, Node.js, Next.js, Tailwind CSS, Fastify, FastAPI, BullMQ, NumPy.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <h2>Let's build something.</h2>
+    <div class="foot-links">
+      <a class="btn" href="https://linkedin.com/in/ktttran" target="_blank" rel="noopener"><span class="ico in"></span>LinkedIn</a>
+      <a class="btn" href="https://github.com/ktt-tran" target="_blank" rel="noopener"><span class="ico gh"></span>GitHub</a>
+    </div>
+    <small>© <span data-year>2026</span> Kiet Tran. Built by hand with three.js and matter.js. Press ~ for the terminal.</small>
+  </div>
 </footer>
+
+<script src="assets/vendor/matter.min.js" defer></script>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/stack.js"></script>
 </body>
 </html>

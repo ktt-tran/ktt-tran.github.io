@@ -2,72 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: page title -->
-<title>Projects | Your Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Kiet Tran</title>
+<meta name="description" content="Projects by Kiet Tran: En Route, Nircha, PhaseLock, X-Traction Man OTV, Neighborly and CourtSide.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="index.html">KT.</a>
-  <nav>
-    <a href="index.html">About me</a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html">About</a>
     <a href="experience.html">Experience</a>
-    <a href="projects.html" class="on">Projects</a>
-    <a href="tech-stack.html">Tech stack</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="tech-stack.html">Stack</a>
   </nav>
+  <div class="tools">
+    <button class="tool" type="button" data-shell aria-label="Open terminal"><span class="prompt">&gt;_</span><span class="txt">Terminal</span><kbd>~</kbd></button>
+    <button class="tool" type="button" data-sound aria-pressed="false" aria-label="Spatial sound"><span class="snd-ico"></span><span class="txt">Sound off</span></button>
+  </div>
 </header>
-<div class="blob b1"></div><div class="blob b2"></div>
-<main class="panel">
-  <h2>Projects</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>En Route</h3>
-      <p>Full-Stack Navigation and Route Optimization Application with Real-Time Route Calculations.</p>
-      <ul class="chips"><li>React Native</li><li>TypeScript</li><li>Python</li><li>Valhalla</li><li>SQLite</li><li>Docker</li></ul>
-      <a href="https://github.com/ktt-tran/en-route">View on GitHub →</a>
-    </article>
-    <article class="card">
-      <h3>Nircha</h3>
-      <p>Self-Hosted Search Engine for University and Internship Opportunities.</p>
-      <ul class="chips"><li>Next.js</li><li>Go</li><li>Redis</li><li>Docker</li><li>BM25</li><li>SEO</li></ul>
-      <a href="https://github.com/ktt-tran/Nircha">View on GitHub →</a>
-    </article>
-    <article class="card">
-      <h3>PhaseLock</h3>
-      <p> Audio Based Encryption Desktop Application.</p>
-      <ul class="chips"><li>Rust</li><li>Encryption</li><li>AEAD</li><li>XChaCha20-Poly1305</li></ul>
-      <a href="https://github.com/ktt-tran/PhaseLock">View on GitHub →</a>
-    </article>
-    <article class="card">
-      <h3>X-Traction Man OTV</h3>
-      <p>Embedded Systems Over-Terrain-Vehicle for Obstacle Navigation & Payload Extraction.</p>
-      <ul class="chips"><li>C</li><li>Arduino</li><li>Emedded Systems Programming</li></ul>
-      <a href="https://github.com/ktt-tran/Xtraction-Man-OTV">View on GitHub →</a>
-    </article>
-    <article class="card">
-      <h3>Neighborly</h3>
-      <p>Full-Stack Community Marketplace Application for Sharing and Renting Equipment.</p>
-      <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Firebase</li></ul>
-      <a href="https://github.com/ktt-tran/Neighborly">View on GitHub →</a>
-    </article>
-    <article class="card">
-      <h3>CourtSide</h3>
-      <p>A Social Application for Engaging in Community Pick-up Games.</p>
-      <ul class="chips"><li>C</li><li>React Native</li><li>Next.js</li><li>Supabase</li></ul>
-      <a href="https://github.com/ktt-tran/CourtSide">View on GitHub →</a>
-    </article>
+
+<main id="main" class="page wrap">
+  <div class="page-head">
+    <h2>Projects</h2>
+    <p>Each one sits in its socket. Pick one up to read its datasheet, and four of them run live right there.</p>
+  </div>
+
+  <!-- EDIT: cards are written out here so they work without JavaScript.
+       Datasheet text and demos come from js/data.js; keep the id the same as the slug there. -->
+  <div class="board">
+      <div class="socket">
+        <article class="pkg" id="en-route">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>En Route</h3>
+          <p>Full-stack navigation and route optimization app with real-time route calculations.</p>
+          <ul class="chips"><li>React Native</li><li>TypeScript</li><li>Python</li><li>Valhalla</li><li>SQLite</li><li>Docker</li></ul>
+          <div class="pkg-foot"><span class="live">Live demo inside</span><button class="open" type="button" data-open="en-route">Open datasheet</button></div>
+        </article>
+      </div>
+      <div class="socket">
+        <article class="pkg" id="nircha">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>Nircha</h3>
+          <p>Self-hosted search engine for university and internship opportunities.</p>
+          <ul class="chips"><li>Next.js</li><li>Go</li><li>Redis</li><li>Docker</li><li>BM25</li><li>SEO</li></ul>
+          <div class="pkg-foot"><span class="live">Live demo inside</span><button class="open" type="button" data-open="nircha">Open datasheet</button></div>
+        </article>
+      </div>
+      <div class="socket">
+        <article class="pkg" id="phaselock">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>PhaseLock</h3>
+          <p>Audio-based encryption desktop application.</p>
+          <ul class="chips"><li>Rust</li><li>Encryption</li><li>AEAD</li><li>XChaCha20-Poly1305</li></ul>
+          <div class="pkg-foot"><span class="live">Live demo inside</span><button class="open" type="button" data-open="phaselock">Open datasheet</button></div>
+        </article>
+      </div>
+      <div class="socket">
+        <article class="pkg" id="otv">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>X-Traction Man OTV</h3>
+          <p>Embedded over-terrain vehicle for obstacle navigation and payload extraction.</p>
+          <ul class="chips"><li>C</li><li>Arduino</li><li>Embedded Systems Programming</li></ul>
+          <div class="pkg-foot"><span class="live">Live demo inside</span><button class="open" type="button" data-open="otv">Open datasheet</button></div>
+        </article>
+      </div>
+      <div class="socket">
+        <article class="pkg" id="neighborly">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>Neighborly</h3>
+          <p>Full-stack community marketplace for sharing and renting equipment.</p>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Firebase</li></ul>
+          <div class="pkg-foot"><a href="https://github.com/ktt-tran/Neighborly" target="_blank" rel="noopener">GitHub</a><button class="open" type="button" data-open="neighborly">Open datasheet</button></div>
+        </article>
+      </div>
+      <div class="socket">
+        <article class="pkg" id="courtside">
+          <span class="pins" aria-hidden="true"></span><span class="notch" aria-hidden="true"></span>
+          <h3>CourtSide</h3>
+          <p>A social app for finding community pick-up games.</p>
+          <ul class="chips"><li>React Native</li><li>Next.js</li><li>Supabase</li></ul>
+          <div class="pkg-foot"><a href="https://github.com/ktt-tran/CourtSide" target="_blank" rel="noopener">GitHub</a><button class="open" type="button" data-open="courtside">Open datasheet</button></div>
+        </article>
+      </div>
   </div>
 </main>
-<footer>
-  <p>Let's connect</p>
-  <div class="socials">
-    <a class="in" href="https://linkedin.com/in/ktttran" aria-label="LinkedIn" target="_blank" rel="noopener"></a>
-    <a class="gh" href="https://github.com/ktt-tran" aria-label="GitHub" target="_blank" rel="noopener"></a>
+
+<!-- datasheet overlay, filled in by js/projects.js -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-bar"><span class="crumb">projects/<b data-crumb></b></span><a class="btn" data-repo href="#" target="_blank" rel="noopener"><span class="ico gh"></span>GitHub</a><button class="btn solid" type="button" data-close>Close</button></div>
+  <div class="sheet-body"></div>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <h2>Let's build something.</h2>
+    <div class="foot-links">
+      <a class="btn" href="https://linkedin.com/in/ktttran" target="_blank" rel="noopener"><span class="ico in"></span>LinkedIn</a>
+      <a class="btn" href="https://github.com/ktt-tran" target="_blank" rel="noopener"><span class="ico gh"></span>GitHub</a>
+    </div>
+    <small>© <span data-year>2026</span> Kiet Tran. Built by hand with three.js and matter.js. Press ~ for the terminal.</small>
   </div>
-  <small>© 2026 Kiet Tran. All rights reserved.</small>
 </footer>
+
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/projects.js"></script>
 </body>
 </html>

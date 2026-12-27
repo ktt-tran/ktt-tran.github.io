@@ -2,58 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: page title -->
-<title>About | Kiet Tran</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiet Tran</title>
+<meta name="description" content="Kiet Tran, Computer Engineering at the University of Maryland. Embedded systems, computer architecture, cybersecurity and signal processing.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="modulepreload" href="assets/vendor/three.min.js">
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- NAV: same on every page. aria-current marks the page you're on. -->
 <header class="top">
   <a class="logo" href="index.html">KT.</a>
-  <nav>
-    <a href="index.html" class="on">About me</a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html" aria-current="page">About</a>
     <a href="experience.html">Experience</a>
     <a href="projects.html">Projects</a>
-    <a href="tech-stack.html">Tech stack</a>
+    <a href="tech-stack.html">Stack</a>
   </nav>
+  <div class="tools">
+    <button class="tool" type="button" data-shell aria-label="Open terminal"><span class="prompt">&gt;_</span><span class="txt">Terminal</span><kbd>~</kbd></button>
+    <button class="tool" type="button" data-sound aria-pressed="false" aria-label="Spatial sound"><span class="snd-ico"></span><span class="txt">Sound off</span></button>
+  </div>
 </header>
-<div class="blob b1"></div><div class="blob b2"></div>
-<main class="panel">
-  <div class="hero">
-    <div class="photo"><img src="assets/images/headshot.jpeg" alt=""></div>
-    <div>
-      <p class="pill">Open to opportunities</p>
-      <h1>Hi, I'm <em>Kiet</em>.<br>I build things for the<br> love of it.</h1>
-      <p class="lead">I am a Computer Engineering student at the University of Maryland with 6+ years of programming and engineering experience, working in project teams developing software and delivering technical presentation.</p>
-      <div class="btns">
-        <a class="btn dark" href="projects.html">View projects</a>
-        <a class="btn" href="https://linkedin.com/in/ktttran">Let's Connect!</a>
+
+<main>
+  <!-- HERO: the chip drops in, powers on, and comes apart as you scroll (js/chip.js) -->
+  <section class="stage" aria-label="Introduction">
+    <div class="stage-pin">
+      <canvas id="die" tabindex="0" aria-label="A 3D chip. Drag or use arrow keys to turn it, press Enter to power-cycle it."></canvas>
+      <div class="hero-copy">
+        <p class="status"><i></i>Open to internships</p>
+        <h1 class="hero-name"><span class="hero-mask"><span>Kiet</span></span> <span class="hero-mask"><span>Tran</span></span></h1>
+        <p class="hero-tag">I build things for the love of it.</p>
+        <p class="hero-lead">Computer Engineering at the University of Maryland. Six years of programming and engineering, from Arduino firmware to Rust encryption to models of human hearing.</p>
+        <div class="btns">
+          <a class="btn solid" href="projects.html">View projects</a>
+          <button class="btn" type="button" data-shell>Open the terminal <kbd>~</kbd></button>
+        </div>
+      </div>
+      <p class="die-hint"><b>Drag</b> to turn it. <b>Click</b> to power-cycle.<br>Scroll to take it apart.</p>
+
+      <!-- One label per layer, top to bottom. EDIT the words freely. -->
+      <div class="lbl"><b>Embedded systems</b><span>The package you hold. Firmware for an over-terrain robot: motors, sensors and navigation in C.</span></div>
+      <div class="lbl"><b>Computer architecture</b><span>The die underneath. Compilers, memory, and how instructions turn into gates.</span></div>
+      <div class="lbl"><b>Signal processing</b><span>The wires carrying signals out. MATLAB models of binaural hearing at the APML lab.</span></div>
+      <div class="lbl"><b>Cybersecurity</b><span>The pins everything leaves through. PhaseLock encrypts files with an audio file as the key.</span></div>
+      <div class="cap" aria-hidden="true"></div>
+
+      <!-- shown only if the browser can't draw 3D -->
+      <div class="areas">
+        <div><b>Embedded systems</b><span class="muted">Firmware for an over-terrain robot in C.</span></div>
+        <div><b>Computer architecture</b><span class="muted">Compilers, memory, and the machine underneath.</span></div>
+        <div><b>Signal processing</b><span class="muted">MATLAB models of binaural hearing.</span></div>
+        <div><b>Cybersecurity</b><span class="muted">PhaseLock: audio-keyed encryption in Rust.</span></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="band"><p>Motivated, Curious, Resilient, & Ambitious</p></div>
+  <!-- BINAURAL FIELD: move the source and hear it with real interaural time differences (js/binaural.js) -->
+  <section class="sec" id="listen">
+    <div class="wrap ear">
+      <div class="ear-copy">
+        <h2>Where is that sound coming from?</h2>
+        <p>Your brain works it out from a delay of less than a millisecond between your two ears. My research lab models exactly that. Drag the source around the head and listen.</p>
+        <div class="btns"><button class="btn solid" type="button" data-sound-big>Turn sound on</button></div>
+        <p class="hp">Headphones make the difference obvious.</p>
+      </div>
+      <div class="ear-field" id="ear-field" tabindex="0" role="application" aria-label="Sound localization field. Arrow keys move the source.">
+        <canvas id="ear-canvas"></canvas>
+        <div class="readout" aria-live="polite"><span>ITD <b id="r-itd">0</b> µs</span><span>Azimuth <b id="r-az">0°</b></span><span id="r-note"></span></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>About me</h2>
-  <p>My research interests are in interest in embedded systems, low-level computer architecture and cybersecurity. I also am branching into applied physics in biomedical and machine learning.</p>
-  <p>My background in computer science and computer engineering, combined with my experience leading technical projects, has provided me with a strong foundation in software development, systems engineering, and collaborative problem solving. Through academic and project-based experiences, I have developed the ability to apply technical knowledge to complex problems while communicating effectively and coordinating with team members to develop reliable solutions. I continue to strengthen these skills through hands-on engineering projects and academic work, with the goal of becoming a well-rounded computer engineer capable of contributing to both technical development and research.</p>
+  <!-- ABOUT + LANYARD BADGE (js/badge.js) -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="about-copy">
+          <h2>About me</h2>
+          <p>My research interests are embedded systems, low-level computer architecture and cybersecurity. I'm also branching into applied physics in biomedical engineering and machine learning.</p>
+          <p>My background in computer science and computer engineering, combined with leading technical projects, has given me a strong foundation in software development, systems engineering and collaborative problem solving. I've learned to apply technical knowledge to complex problems while communicating clearly and coordinating with a team to build reliable solutions.</p>
+          <p>I keep sharpening those skills through hands-on engineering projects and academic work, with the goal of becoming a well-rounded computer engineer who contributes to both technical development and research.</p>
+        </div>
+        <div class="lanyard" id="lanyard">
+          <canvas aria-hidden="true"></canvas>
+          <div class="badge" id="badge" role="img" aria-label="Lab badge for Kiet Tran, Computer Engineering, University of Maryland">
+            <div class="badge-face front">
+              <img src="assets/images/headshot-480.jpg" alt="" width="132" height="154" draggable="false">
+              <strong>Kiet Tran</strong>
+              <small>Computer Engineering<br>University of Maryland</small>
+              <div class="stripe">ACCESS: ALL LABS</div>
+            </div>
+            <div class="badge-face back">
+              <div class="bars"></div>
+              <span>If found, return to<br>linkedin.com/in/ktttran</span>
+            </div>
+          </div>
+          <p class="lanyard-hint">Grab the badge. Throw it.</p>
+          <div class="lanyard-ctl" role="group" aria-label="Badge photo"><button type="button" aria-pressed="true" data-view="thermal">Thermal</button><button type="button" aria-pressed="false" data-view="visible">Visible light</button></div>
+        </div>
+      </div>
 
-  <div class="facts">
-    <div class="fact"><b>Education</b>University of Maryland, College Park</div>
-    <div class="fact"><b>Major</b>Computer Engineering</div>
-    <div class="fact"><b>Focus</b>Software &amp; Embedded Systems</div>
-    <div class="fact"><b>Currently</b>Building <i>Strings</i></div>
-  </div>
+      <!-- EDIT: quick facts -->
+      <dl class="facts">
+        <div class="fact"><dt><b>School</b></dt><dd><span>University of Maryland, College Park</span></dd></div>
+        <div class="fact"><dt><b>Major</b></dt><dd><span>Computer Engineering</span></dd></div>
+        <div class="fact"><dt><b>Focus</b></dt><dd><span>Software and embedded systems</span></dd></div>
+        <div class="fact"><dt><b>Currently building</b></dt><dd><span>Strings</span></dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
-<footer>
-  <p>Let's connect</p>
-  <div class="socials">
-    <a class="in" href="https://linkedin.com/in/ktttran" aria-label="LinkedIn" target="_blank" rel="noopener"></a>
-    <a class="gh" href="https://github.com/ktt-tran" aria-label="GitHub" target="_blank" rel="noopener"></a>
+
+<!-- FOOTER: same on every page -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <h2>Let's build something.</h2>
+    <div class="foot-links">
+      <a class="btn" href="https://linkedin.com/in/ktttran" target="_blank" rel="noopener"><span class="ico in"></span>LinkedIn</a>
+      <a class="btn" href="https://github.com/ktt-tran" target="_blank" rel="noopener"><span class="ico gh"></span>GitHub</a>
+    </div>
+    <small>© <span data-year>2026</span> Kiet Tran. Built by hand with three.js and matter.js. Press ~ for the terminal.</small>
   </div>
-  <small>© 2026 Kiet Tran. All rights reserved.</small>
 </footer>
+
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/chip.js"></script>
+<script type="module" src="js/binaural.js"></script>
+<script type="module" src="js/badge.js"></script>
 </body>
 </html>

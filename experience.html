@@ -2,78 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- EDIT: page title -->
-<title>Experience | Your Name</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experience | Kiet Tran</title>
+<meta name="description" content="Kiet Tran's experience: auditory research, app development and project leadership.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="logo" href="index.html">KT.</a>
-  <nav>
-    <a href="index.html">About me</a>
-    <a href="experience.html" class="on">Experience</a>
+  <nav class="links" aria-label="Pages">
+    <a href="index.html">About</a>
+    <a href="experience.html" aria-current="page">Experience</a>
     <a href="projects.html">Projects</a>
-    <a href="tech-stack.html">Tech stack</a>
+    <a href="tech-stack.html">Stack</a>
   </nav>
+  <div class="tools">
+    <button class="tool" type="button" data-shell aria-label="Open terminal"><span class="prompt">&gt;_</span><span class="txt">Terminal</span><kbd>~</kbd></button>
+    <button class="tool" type="button" data-sound aria-pressed="false" aria-label="Spatial sound"><span class="snd-ico"></span><span class="txt">Sound off</span></button>
+  </div>
 </header>
-<div class="blob b1"></div><div class="blob b2"></div>
-<main class="panel">
-  <h2>Experience</h2>
-  <div class="timeline">
-    <article class="exp">
-      <div class="exp-date">June 2025 — Present</div>
-      <div class="exp-body">
-        <h3>Undergraduate Research Assistant<span>@ Auditory Perception and Modeling Lab</span></h3>
-        <ul>
-          <li>Applied signal processing techniques in MATLAB to model binaural hearing and sound localization, supporting
-research in auditory perception to predict auditory nerve behavior in normal and impaired hearing conditions.</li>
-          <li>Employ signal analysis to transform participant tested experimental data results in hearing tasks into a spatial mapping
-on the horizontal plane to predict localization under different noise parameters.</li>
-          <li>Developed ANMU (Auditory Nerve Modeling Utility): a data analysis tool and graphical user interface to visualize
-signal transformation and simulate auditory model parameters to improve predictive models.</li>
-        </ul>
-        <ul class="chips"><li>Signal Processing</li><li>Data Analysis</li><li>Auditory Models</li><li>Matlab</li></ul>
+
+<main id="main" class="page wrap">
+  <div class="page-head">
+    <h2>Experience</h2>
+    <p>Each role leaves a different signal on the scope. Scroll through them.</p>
+  </div>
+
+  <div class="xp">
+    <!-- the scope draws a different waveform for whichever role is in view (js/scope.js) -->
+    <div class="scope-pin">
+      <div class="scope">
+        <canvas id="scope" aria-hidden="true"></canvas>
+        <div class="readout" aria-hidden="true"><span>CH1 <b id="s-name">Research</b></span><span>Δt <b id="s-dt">18 mo</b></span><span id="s-when"></span></div>
       </div>
-    </article>
-    <article class="exp">
-      <div class="exp-date">Nov. 2025 — April 2026</div>
-      <div class="exp-body">
-        <h3>App Developer<span>@ University of Maryland Computer Catalyst</span></h3>
-        <ul>
-          <li>Collaborated in a software development team to build Neighborly, a community marketplace application for renting
-and sharing tools and equipment within local neighborhoods.</li>
-          <li>Developed front-end and back-end features using React Native, Expo, TypeScript, and Node.js for creating user profiles,
-posting and sharing functionality, and a personalized interactive local feed.</li>
-          <li>Integrated cloud database storage with Firebase to manage user uploaded equipment listing and description.</li>
+      <p class="scope-cap">Trace: binaural, digital, then speech. One for each job.</p>
+    </div>
+
+    <!-- EDIT: one <article class="role"> per job. data-start / data-end feed the scope's Δt (YYYY-MM, or "now"). data-wave picks the trace: ears, square, speech. -->
+    <div class="roles">
+      <article class="role" data-start="2025-06" data-end="now" data-wave="ears" data-name="Research">
+        <time>Jun 2025 to now</time>
+        <h3>Undergraduate Research Assistant</h3>
+        <span class="org">Auditory Perception and Modeling Lab</span>
+        <ul class="pts">
+          <li>Applied signal processing in MATLAB to model binaural hearing and sound localization, supporting research that predicts auditory nerve behavior in normal and impaired hearing.</li>
+          <li>Used signal analysis to turn participants' experimental results from hearing tasks into a spatial map on the horizontal plane, predicting localization under different noise conditions.</li>
+          <li>Developed ANMU (Auditory Nerve Modeling Utility), a data analysis tool and GUI that visualizes signal transformations and simulates auditory model parameters to improve predictive models.</li>
         </ul>
-        <ul class="chips"><li>React</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Firebase</li></ul>
-      </div>
-    </article>
-    <article class="exp">
-      <div class="exp-date">July 2022 — Oct. 2022</div>
-      <div class="exp-body">
-        <h3>Lead Project Developer<span>@ CodeWorks — Code in the Schools</span></h3>
-        <ul>
-          <li>Led team development of a chatterbot for the CodeWorks website by training a conversation agent in Python on
-user-generated prompts specific to FAQs about the program.</li>
-          <li>Coordinated Agile team workflows, mentoring junior developers and improving project efficiency.</li>
-          <li>Integrated the ChatBot into CodeWorks website to automate user support and enhance website navigation.</li>
+        <ul class="chips"><li>Signal Processing</li><li>Data Analysis</li><li>Auditory Models</li><li>MATLAB</li></ul>
+      </article>
+
+      <article class="role" data-start="2025-11" data-end="2026-04" data-wave="square" data-name="App dev">
+        <time>Nov 2025 to Apr 2026</time>
+        <h3>App Developer</h3>
+        <span class="org">University of Maryland Computer Catalyst</span>
+        <ul class="pts">
+          <li>Collaborated on a software team to build Neighborly, a community marketplace app for renting and sharing tools and equipment within local neighborhoods.</li>
+          <li>Developed front-end and back-end features with React Native, Expo, TypeScript and Node.js: user profiles, posting and sharing, and a personalized local feed.</li>
+          <li>Integrated Firebase cloud storage to manage user-uploaded equipment listings and descriptions.</li>
         </ul>
-        <ul class="chips"><li>Chatbot<li>Python</li><li>Agile Workflow</li></ul>
-      </div>
-    </article>
+        <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Node.js</li><li>Firebase</li></ul>
+      </article>
+
+      <article class="role" data-start="2022-07" data-end="2022-10" data-wave="speech" data-name="Lead dev">
+        <time>Jul 2022 to Oct 2022</time>
+        <h3>Lead Project Developer</h3>
+        <span class="org">CodeWorks, Code in the Schools</span>
+        <ul class="pts">
+          <li>Led a team building a chatbot for the CodeWorks website, training a conversational agent in Python on user-written prompts about the program's FAQs.</li>
+          <li>Coordinated Agile team workflows and mentored junior developers, improving project efficiency.</li>
+          <li>Integrated the chatbot into the CodeWorks website to automate user support and improve navigation.</li>
+        </ul>
+        <ul class="chips"><li>Chatbot</li><li>Python</li><li>Agile</li></ul>
+      </article>
+    </div>
   </div>
 </main>
-<footer>
-  <p>Let's connect</p>
-  <div class="socials">
-    <a class="in" href="https://linkedin.com/in/ktttran" aria-label="LinkedIn" target="_blank" rel="noopener"></a>
-    <a class="gh" href="https://github.com/ktt-tran" aria-label="GitHub" target="_blank" rel="noopener"></a>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <h2>Let's build something.</h2>
+    <div class="foot-links">
+      <a class="btn" href="https://linkedin.com/in/ktttran" target="_blank" rel="noopener"><span class="ico in"></span>LinkedIn</a>
+      <a class="btn" href="https://github.com/ktt-tran" target="_blank" rel="noopener"><span class="ico gh"></span>GitHub</a>
+    </div>
+    <small>© <span data-year>2026</span> Kiet Tran. Built by hand with three.js and matter.js. Press ~ for the terminal.</small>
   </div>
-  <small>© 2026 Kiet Tran. All rights reserved.</small>
 </footer>
+
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/scope.js"></script>
 </body>
 </html>
